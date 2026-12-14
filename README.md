@@ -40,5 +40,6 @@ The sample admin email is `admin@example.com`; set a unique `ADMIN_PASSWORD` in 
 
 ## Important notes
 - This is an educational prototype, not a hospital or blood-bank system. Donor search results do not guarantee that a person is eligible, available, compatible, or that blood is available. Confirm urgent needs with a licensed blood bank or hospital.
-- The demo uses Express's in-memory session store. Before production, configure a persistent session store, HTTPS, secure cookies, CSRF protection, rate limiting, input validation, audit logging, backups, privacy/consent notices, and appropriate access controls. Never publish donor phone numbers without informed consent.
+- Sessions are stored in the configured MySQL database. For Render, set `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and a unique, long random `SESSION_SECRET` in the service's environment settings. The app creates its sessions table automatically and will not start if it cannot initialize the database-backed session store.
+- Before production, also configure CSRF protection, rate limiting, input validation, audit logging, backups, privacy/consent notices, and appropriate access controls. Never publish donor phone numbers without informed consent.
 - The demo registration age range is a form validation example only, not a clinical eligibility rule.
